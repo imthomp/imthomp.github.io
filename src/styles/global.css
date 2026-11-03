@@ -60,6 +60,9 @@ body {
 }
 
 @media print {
+	html {
+		font-size: 13px;
+	}
 	nav,
 	footer,
 	.no-print {

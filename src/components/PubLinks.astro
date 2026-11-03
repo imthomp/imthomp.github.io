@@ -1,18 +1,19 @@
 ---
-import type { Publication } from "../data/publications";
+import type { Links } from "../data/publications";
 
 interface Props {
-	pub: Publication;
+	pub: Links;
 }
 const { pub } = Astro.props;
 const linkClass = "font-mono text-xs text-accent underline decoration-border underline-offset-4";
 ---
 
 {
-	(pub.url || pub.code) && (
+	(pub.url || pub.code || pub.models) && (
 		<div class="mt-2 flex gap-4">
 			{pub.url && <a href={pub.url} class={linkClass}>Paper</a>}
 			{pub.code && <a href={pub.code} class={linkClass}>Code</a>}
+			{pub.models && <a href={pub.models} class={linkClass}>Models</a>}
 		</div>
 	)
 }

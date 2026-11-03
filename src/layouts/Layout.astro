@@ -2,6 +2,8 @@
 import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
+import { getImage } from "astro:assets";
+import isaacPhoto from "../assets/isaac.jpg";
 
 interface Props {
 	title: string;
@@ -10,8 +12,13 @@ interface Props {
 
 const {
 	title,
-	description = "Isaac Thompson, PhD researcher in low-resource machine translation and multilingual NLP at Brigham Young University.",
+	description = "Isaac Thompson, CS PhD researcher at Brigham Young University working on low-resource machine translation, multilingual NLP, LLM evaluation, and ML systems.",
 } = Astro.props;
+
+const pageTitle = Astro.url.pathname === "/" ? `Isaac Thompson | ${title}` : `${title} | Isaac Thompson`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = await getImage({ src: isaacPhoto, width: 600, format: "jpeg" });
+const ogImageUrl = new URL(ogImage.src, Astro.site);
 ---
 
 <html lang="en">
@@ -21,11 +28,15 @@ const {
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 
-		<title>{title} | Isaac Thompson</title>
+		<title>{pageTitle}</title>
 		<meta name="description" content={description} />
-		<meta property="og:title" content={`${title} | Isaac Thompson`} />
+		<link rel="canonical" href={canonical} />
+		<meta property="og:title" content={pageTitle} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:alt" content="Portrait of Isaac Thompson" />
 		<meta name="twitter:card" content="summary" />
 
 		<link rel="preconnect" href="https://fonts.googleapis.com" />

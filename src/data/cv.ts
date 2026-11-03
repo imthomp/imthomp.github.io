@@ -13,7 +13,7 @@ export const education: Education[] = [
 		degree: "Doctor of Philosophy in Computer Science",
 		dates: "September 2025 – est. August 2030",
 		details: [
-			"4.00 GPA",
+			"3.95 GPA",
 			"Advisor: Dr. Eric Ringger",
 			"Focus: Low-Resource Machine Translation and Multilingual NLP",
 		],
@@ -46,8 +46,8 @@ export const experience: ExperienceEntry[] = [
 		bullets: [
 			"Conducting research across multiple active projects; see Research for details.",
 			"Running large-scale multilingual training experiments on BYU's supercomputer (SLURM), managing multi-GPU jobs up to 3.3B parameters and coordinating scheduling across concurrent projects.",
-			"Building automated evaluation pipelines (Python, HF Transformers) computing BLEU, chrF, COMET, and BERTScore across multilingual outputs, enabling comparison across language pairs.",
-			"Led a 12-language MQM project supervising 5+ researchers, producing human quality-estimation training data for COMETQE models spanning typologically diverse, low-resource language pairs.",
+			"Building automated evaluation pipelines (Python, Hugging Face Transformers) computing BLEU, chrF, COMET, and BERTScore across multilingual outputs, enabling comparison across language pairs.",
+			"Led eight researchers producing MQM human quality judgments across 12 languages, and built batched LLM-judge workflows with few-shot prompts, structured-output cleanup, resumable JSONL caching, and severity aggregation.",
 		],
 	},
 	{
@@ -57,7 +57,7 @@ export const experience: ExperienceEntry[] = [
 		role: "MT Research Engineer Intern",
 		dates: "August 2023 – April 2024, May 2026 – Present",
 		bullets: [
-			"Designing a scalable multilingual MT pipeline for Latter-day Saint scholarly content across 20–40 languages, integrating domain-adapted models and custom evaluation to ensure translation quality.",
+			"Designing a scalable multilingual MT pipeline for Latter-day Saint scholarly content in 10 languages, integrating domain-adapted models and custom evaluation to ensure translation quality.",
 			"Developing terminology-aware MT workflows and domain-adapted evaluation methods for religious text, building glossaries and style guides to enforce consistency across languages at scale.",
 			"Building publication-ready translation infrastructure and terminology databases for independent operational use, enabling the foundation to evaluate and deploy MT systems without technical support.",
 		],
@@ -87,35 +87,49 @@ export const experience: ExperienceEntry[] = [
 	},
 ];
 
-export const skills = {
-	technical: [
-		"Python (PyTorch, HuggingFace, PEFT/LoRA, Pandas, NumPy)",
-		"SLURM / HPC cluster computing",
-		"Git",
-		"Bash / Linux",
-		"LaTeX",
-		"R",
-		"SQL",
-		"AWS (RDS, EC2)",
-		"Claude Code",
-	],
-	languages: [
-		"Native English",
-		"Fluent Spanish",
-		"Fluent Portuguese",
-		"Basic Mandarin Chinese",
-	],
-	research: [
-		"Low-Resource MT",
-		"Multimodal & Speech MT",
-		"Linguistically Informed NLP",
-		"LLM Fine-Tuning & Evaluation",
-		"Model Interpretability",
-	],
-};
+export const skills: { label: string; items: string[] }[] = [
+	{
+		label: "ML",
+		items: ["Python", "PyTorch", "Hugging Face Transformers", "PEFT, LoRA, QLoRA, bitsandbytes", "scikit-learn", "pandas", "NumPy", "R"],
+	},
+	{
+		label: "Systems & Data",
+		items: ["vLLM", "OpenAI-compatible REST APIs", "FastAPI/Flask", "SLURM/HPC", "multi-GPU inference", "LaBSE/FAISS", "SQL", "AWS EC2/RDS"],
+	},
+	{
+		label: "Engineering",
+		items: [
+			"pytest",
+			"unit and integration testing",
+			"coverage",
+			"Git/GitHub Actions",
+			"CI/CD",
+			"code review",
+			"packaging and dependency management",
+			"linters, formatters, and type checking",
+			"Bash/Linux",
+			"LaTeX",
+		],
+	},
+	{
+		label: "Research",
+		items: [
+			"experimental design",
+			"negative-result analysis",
+			"multilingual evaluation",
+			"reward-model auditing",
+			"bootstrap and paired tests",
+			"reproducible datasets, code, and papers",
+		],
+	},
+	{
+		label: "Languages",
+		items: ["Native English", "fluent Spanish and Portuguese", "basic Mandarin Chinese and ASL"],
+	},
+];
 
 export const coursework = {
-	upcoming: ["AI Harness Engineering (CS 401R)", "Readings in Machine Translation (CS 704R)"],
+	current: ["Reinforcement Learning (CS 401R)", "Readings in Machine Translation (CS 704R)"],
 	graduate: [
 		"Evaluation Metrics for Language Models (CS 501R)",
 		"Transformers in NLP (CS 574)",

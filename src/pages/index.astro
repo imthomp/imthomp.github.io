@@ -4,8 +4,14 @@ import { Image } from "astro:assets";
 import Email from "../components/Email.astro";
 import PubLinks from "../components/PubLinks.astro";
 import { site } from "../data/site";
-import { published } from "../data/publications";
+import { publications } from "../data/publications";
+import { projects } from "../data/projects";
 import isaacPhoto from "../assets/isaac.jpg";
+
+const selected = [
+	...publications.filter((p) => p.featured),
+	...projects.filter((p) => p.featured).map((p) => ({ ...p, venue: p.kind })),
+];
 
 const tagColor: Record<string, string> = {
 	red: "text-tag-red",
@@ -15,7 +21,7 @@ const tagColor: Record<string, string> = {
 };
 ---
 
-<Layout title="About">
+<Layout title="Multilingual AI and Machine Translation Researcher">
 	<div class="flex flex-col-reverse items-start gap-8 sm:flex-row sm:justify-between">
 		<div class="flex-1">
 			<p class="font-mono text-xs uppercase tracking-wide text-accent">
@@ -59,23 +65,24 @@ const tagColor: Record<string, string> = {
 	<section class="mt-16">
 		<div class="flex items-baseline justify-between border-b border-border pb-2.5">
 			<h2 class="font-mono text-[11px] uppercase tracking-widest text-accent">
-				Selected Publications
+				Selected Work
 			</h2>
 			<a href="/research" class="font-mono text-[11px] uppercase tracking-wide text-text-muted hover:text-accent">
-				All research &gt;
+				Publications &amp; all research &gt;
 			</a>
 		</div>
 		<ol class="divide-y divide-border">
 			{
-				published.map((pub, i) => (
-					<li class="grid grid-cols-[2rem_1fr_auto] items-baseline gap-4 py-4">
+				selected.map((pub, i) => (
+					<li class="grid grid-cols-[2rem_1fr] sm:grid-cols-[2rem_1fr_auto] items-baseline gap-4 py-4">
 						<span class="font-mono text-xs text-text-muted">{String(i + 1).padStart(2, "0")}</span>
 						<div>
 							<h3 class="font-display font-semibold">{pub.title}</h3>
+							<p class="mt-0.5 font-mono text-[10px] uppercase tracking-wide text-text-muted sm:hidden">{pub.venue}</p>
 							<p class="mt-1 max-w-[54ch] text-sm leading-relaxed text-text-muted">{pub.description}</p>
 							<PubLinks pub={pub} />
 						</div>
-						<span class="whitespace-nowrap text-right font-mono text-[10px] uppercase tracking-wide text-text-muted">
+						<span class="hidden whitespace-nowrap text-right sm:block font-mono text-[10px] uppercase tracking-wide text-text-muted">
 							{pub.venue}
 						</span>
 					</li>
@@ -94,7 +101,10 @@ const tagColor: Record<string, string> = {
 				Dr. Eric Ringger
 			</li>
 			<li>MT Research Engineer Intern at the <a href={site.orgs.bhroberts} class="text-text underline decoration-border underline-offset-4 hover:text-accent">B. H. Roberts Foundation</a></li>
-			<li>Looking for a <span class="text-text">Summer 2027 research internship</span></li>
+			<li>
+				Seeking a <span class="text-text">2027 research or research-engineering internship</span> in machine
+				translation, multilingual AI, LLM evaluation, or model systems
+			</li>
 		</ul>
 	</section>
 </Layout>
