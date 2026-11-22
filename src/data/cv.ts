@@ -11,11 +11,22 @@ export const education: Education[] = [
 		school: "Brigham Young University",
 		location: "Provo, UT",
 		degree: "Doctor of Philosophy in Computer Science",
-		dates: "September 2025 – est. August 2030",
+		dates: "September 2025 – expected April 2029",
 		details: [
 			"3.95 GPA",
 			"Advisor: Dr. Eric Ringger",
 			"Focus: Low-Resource Machine Translation and Multilingual NLP",
+		],
+	},
+	{
+		school: "Brigham Young University",
+		location: "Provo, UT",
+		degree: "M.S. in Computer Science (en route to Ph.D.)",
+		dates: "September 2025 – expected April 2027",
+		details: [
+			"3.95 GPA",
+			"Advisor: Dr. Eric Ringger",
+			"Thesis focus: Machine Translation Evaluation and Metric Reliability",
 		],
 	},
 	{
@@ -45,7 +56,7 @@ export const experience: ExperienceEntry[] = [
 		dates: "February 2025 – Present",
 		bullets: [
 			"Conducting research across multiple active projects; see Research for details.",
-			"Running large-scale multilingual training experiments on BYU's supercomputer (SLURM), managing multi-GPU jobs up to 3.3B parameters and coordinating scheduling across concurrent projects.",
+			"Running large-scale multilingual experiments on BYU's supercomputer (SLURM): fine-tuning models up to 3.3B parameters and serving approximately 700 GB GLM checkpoints across eight H200/B200 GPUs.",
 			"Building automated evaluation pipelines (Python, Hugging Face Transformers) computing BLEU, chrF, COMET, and BERTScore across multilingual outputs, enabling comparison across language pairs.",
 			"Led eight researchers producing MQM human quality judgments across 12 languages, and built batched LLM-judge workflows with few-shot prompts, structured-output cleanup, resumable JSONL caching, and severity aggregation.",
 		],

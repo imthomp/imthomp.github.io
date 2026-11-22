@@ -1,9 +1,13 @@
 // Renders the built /cv page to public/cv.pdf. Run via `npm run cv:pdf` after editing CV content.
 import { spawn } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 
 const port = 4329;
-const preview = spawn("npx", ["astro", "preview", "--port", String(port)], { stdio: "ignore" });
+const astro = fileURLToPath(new URL("../node_modules/astro/bin/astro.mjs", import.meta.url));
+const preview = spawn(process.execPath, [astro, "preview", "--port", String(port)], {
+	stdio: "ignore",
+});
 
 try {
 	const url = `http://localhost:${port}/cv/`;

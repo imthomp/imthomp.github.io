@@ -11,7 +11,7 @@ export const projects: Project[] = [
 	{
 		title: "vLLM Batch Invariance",
 		description:
-			"Measures whether vLLM returns the same output for a request regardless of its batch neighbors and prefix-cache state, and what vLLM's batch-invariant mode costs to guarantee it. Routing Linear layers to plain cuBLAS on Hopper kept 0 of 2,800 token mismatches while cutting the batch-32 throughput loss for Qwen2.5-7B-Instruct from 62.3% to 0.7% on an H100. The fix relies on cuBLAS behavior NVIDIA does not document as batch-invariant, so it may not carry over to future releases.",
+			"Studies whether vLLM returns the same output regardless of batch neighbors and prefix-cache state, and what that guarantee costs. Merged tuned H100 batch-invariant kernels upstream and proposed a generic Hopper fallback that produced 0 differing rows in 292,020 checks while recovering 94.4% of Qwen2.5-7B's batch-32 tuning gap; measured 40.5–93.4% concurrency-32 decode gains across tested untuned models.",
 		kind: "Systems research",
 		code: "https://github.com/imthomp/vllm-batch-invariance",
 		featured: true,

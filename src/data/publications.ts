@@ -18,18 +18,18 @@ export const publications: Publication[] = [
 	{
 		title: "AmanaMT: Translation Direction Predicts Automatic Metric Reliability",
 		description:
-			"Built a 730,748-segment study of 10 automatic MT metrics spanning 33 languages and three evaluation tiers, then audited the headline interpretation against expert MQM and crowd-DA evidence.",
+			"Published a 730,748-segment study of 10 automatic MT metrics across 33 languages and three annotation tiers. A correction in progress recomputes 725,566 segments with eight metrics and withdraws the headline direction claim: expert-MQM controls show that annotation protocol and label quality explain much of the apparent effect.",
 		role: "First author",
 		venue: "WMT 2026 @ EMNLP",
 		status: "published",
-		url: "https://www2.statmt.org/wmt26/pdf/2026.wmt-1.42.pdf",
+		url: "https://aclanthology.org/2026.wmt-main.42/",
 		code: "https://github.com/byu-matrix-lab/amana-mt",
 		featured: true,
 	},
 	{
 		title: "Bringing Mapudungun into the Modern MT Ecosystem",
 		description:
-			"Trained and released 48 NLLB models for Mapudungun–Spanish across eight tokenization conditions, three model sizes, and both translation directions; later diagnosed a baseline language-tag confound and began corrective analysis.",
+			"Trained and released 48 NLLB models for Mapudungun–Spanish across eight tokenization conditions, three model sizes, and both translation directions. A correction in progress restores dropped target-language tags and finds that morphology-aware tokenization does not reliably outperform Standard BPE.",
 		role: "First author",
 		venue: "AmericasNLP 2026 @ ACL",
 		status: "published",
@@ -59,10 +59,11 @@ export const publications: Publication[] = [
 	{
 		title: "Reward Reliability under Machine-Translation Optimization",
 		description:
-			"Audited MT reward models under best-of-N selection and offline contextual-bandit experiments, using expert MQM and cESA holdouts, frozen protocols, calibration checks, and source-traced statistics. A negative result: every tested reward eventually underperformed uniform selection in this setup.",
+			"Built frozen policy-relative audits for MT rewards across controlled best-of-N and contextual-bandit studies plus generative GRPO. In 7B language-generalization runs, hack calls held in 4/4 tasks (12/12 cells) and safe calls in 27/34 tasks after correcting and rerunning a rollout-padding artifact.",
 		role: "First author",
 		venue: "In preparation",
 		status: "in-progress",
+		code: "https://github.com/imthomp/mt-rl-policy-effects",
 	},
 	{
 		title: "Donor or Seed? Separating Donor Effects from Training Noise in Low-Resource Translation",
