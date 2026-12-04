@@ -44,7 +44,7 @@ export const publications: Publication[] = [
 		role: "First author",
 		venue: "In preparation",
 		status: "in-progress",
-		code: "https://github.com/imthomp/subchar-mt",
+		code: "https://github.com/imthomp/drawing-legs-on-a-snake",
 	},
 	{
 		title: "Right Answer, Wrong Language: How Span F1 Changes Conclusions in Cross-Lingual QA Evaluation",
@@ -53,25 +53,17 @@ export const publications: Publication[] = [
 		role: "First author",
 		venue: "In preparation",
 		status: "in-progress",
-		code: "https://github.com/imthomp/needle-in-a-haystack",
+		code: "https://github.com/imthomp/right-answer-wrong-language",
 		featured: true,
 	},
 	{
-		title: "Reward Reliability under Machine-Translation Optimization",
+		title: "Auditing Translation Rewards Before Reinforcement Learning: Reliable Safe Calls and Cheap Guards",
 		description:
 			"Built frozen policy-relative audits for MT rewards across controlled best-of-N and contextual-bandit studies plus generative GRPO. In 7B language-generalization runs, hack calls held in 4/4 tasks (12/12 cells) and safe calls in 27/34 tasks after correcting and rerunning a rollout-padding artifact.",
 		role: "First author",
 		venue: "In preparation",
 		status: "in-progress",
 		code: "https://github.com/imthomp/mt-rl-policy-effects",
-	},
-	{
-		title: "Donor or Seed? Separating Donor Effects from Training Noise in Low-Resource Translation",
-		description:
-			"Shows that comparing donor languages for low-resource NLLB fine-tuning on single runs mostly measures seed noise. A donor × seed variance decomposition across six targets finds donor effects are real but small, and similarity proxies fail to predict them.",
-		role: "Equal-contribution co-lead",
-		venue: "In preparation",
-		status: "in-progress",
 	},
 	{
 		title: "Speech Registers for Multimodal MT",
