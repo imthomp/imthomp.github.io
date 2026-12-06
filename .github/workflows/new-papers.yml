@@ -1,0 +1,19 @@
+name: Check for new papers
+on:
+  schedule:
+    - cron: "0 15 * * 1"  # Mondays 15:00 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh label create new-paper --color 0E8A16 --description "Paper found by the weekly check" 2>/dev/null || true
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python3 scripts/check_new_papers.py
+        env:
+          GH_TOKEN: ${{ github.token }}
