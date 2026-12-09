@@ -38,9 +38,9 @@ export const publications: Publication[] = [
 		models: "https://huggingface.co/collections/byumatrixlab/mapudungun-nllb",
 	},
 	{
-		title: "Drawing Legs on a Snake: Meaning, Not Structure, for Chinese Characters a Pretrained MT Model Cannot Read",
+		title: "Form, Meaning, or Use? What a Pretrained Translation Model Needs to Learn a Character It Cannot Read",
 		description:
-			"Found that pretrained MT models can't represent many Chinese characters, and showed that a new embedding per missing character fixes names and ordinary words while radical-based decomposition never helps; proposed a dictionary-plus-pronunciation initialization for characters with no training data.",
+			"NLLB cannot read 1,048 of the 3,500 most common Chinese characters, which affects 32% of test sentences. Adding one embedding row per character and training only that row on ten LLM-written example sentences recovers most of the gain from real parallel data. A character's parts don't help, and its dictionary definition recovers only about half: what teaches the model is seeing the character used.",
 		role: "First author",
 		venue: "In preparation",
 		status: "in-progress",
@@ -49,7 +49,7 @@ export const publications: Publication[] = [
 	{
 		title: "Right Answer, Wrong Language: How Span F1 Changes Conclusions in Cross-Lingual QA Evaluation",
 		description:
-			"Multilingual needle-in-a-haystack tests score correct English answers as wrong. This artifact explains most of the non-Latin-script gap. It also manufactures cross-script transfer from fine-tuning and reshuffles MLQA rankings across 33 models in lm-evaluation-harness. We propose script-aware scoring as a drop-in fix.",
+			"Span F1 gives no credit to answers in the question's language, even when they match a parallel reference. Rescoring published cross-lingual QA comparisons changes their conclusions: a reported English-passage advantage shrinks or reverses for nearly all open models, and a published post-training-versus-scale result traces to a prompt bug. Across 33 models in lm-evaluation-harness, language-aware scoring reorders MLQA rankings; we release drop-in tasks for it.",
 		role: "First author",
 		venue: "In preparation",
 		status: "in-progress",
@@ -57,9 +57,9 @@ export const publications: Publication[] = [
 		featured: true,
 	},
 	{
-		title: "Auditing Translation Rewards Before Reinforcement Learning: Reliable Safe Calls and Cheap Guards",
+		title: "Auditing Translation Rewards Before Reinforcement Learning: What a Cheap Probe Clears, and What It Misses",
 		description:
-			"Built frozen policy-relative audits for MT rewards across controlled best-of-N and contextual-bandit studies plus generative GRPO. In 7B language-generalization runs, hack calls held in 4/4 tasks (12/12 cells) and safe calls in 27/34 tasks after correcting and rerunning a rollout-padding artifact.",
+			"Reinforcement learning on quality-estimation rewards teaches translation models to exploit them, for example by answering in the wrong language. A cheap audit before training flags these exploits: it called MetricX-24's wrong-language collapse in Swahili and Zulu, and audit-guided guards beat the best single reward in a preregistered comparison. A preregistered confirmation on a new model family passed, though guarding every known failure works about as well.",
 		role: "First author",
 		venue: "In preparation",
 		status: "in-progress",
